@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมัครสมาชิก - Panupong shopping</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main>
+        <section class="auth-page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2 id="register-title">สมัครสมาชิก</h2>
+                        <p id="register-subtitle">สร้างบัญชีใหม่เพื่อเริ่มต้นใช้งาน</p>
+                    </div>
+
+                    <form id="register-form" novalidate>
+                        <div class="form-group">
+                            <label for="username">ชื่อผู้ใช้</label>
+                            <input type="text" id="username" name="username" required placeholder="กรอกชื่อผู้ใช้" autocomplete="username" minlength="3">
+                            <span class="form-error" id="username-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">อีเมล</label>
+                            <input type="email" id="email" name="email" required placeholder="example@email.com" autocomplete="email">
+                            <span class="form-error" id="email-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">รหัสผ่าน</label>
+                            <input type="password" id="password" name="password" required placeholder="อย่างน้อย 8 ตัวอักษร" autocomplete="new-password" minlength="8">
+                            <div class="password-strength" id="password-strength">
+                                <div class="strength-bar">
+                                    <div class="strength-fill" id="strength-fill"></div>
+                                </div>
+                                <span class="strength-text" id="strength-text"></span>
+                            </div>
+                            <span class="form-error" id="password-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirm-password">ยืนยันรหัสผ่าน</label>
+                            <input type="password" id="confirm-password" name="confirm-password" required placeholder="กรอกรหัสผ่านอีกครั้ง" autocomplete="new-password" minlength="8">
+                            <span class="form-error" id="confirm-password-error"></span>
+                        </div>
+
+                        <button type="submit" class="btn-auth btn-primary" id="register-submit">สมัครสมาชิก</button>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p id="register-has-account">มีบัญชีอยู่แล้ว? <a href="../login/index.html" id="register-login-link">เข้าสู่ระบบ</a></p>
+                    </div>
+
+                    <div class="security-info">
+                        <p id="security-hint">&#128274; รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร พร้อมตัวพิมพ์ใหญ่ ตัวเลข และอักขระพิเศษ</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p id="footer-text">&copy; 2026 Panupong shopping สงวนลิขสิทธิ์</p>
+    </footer>
+
+    <script type="module" src="register.js"></script>
+</body>
+</html>

@@ -1,0 +1,454 @@
+/**
+ * Checkout Page Styles
+ *
+ * สไตล์สำหรับหน้าชำระเงิน + โค้ดส่วนลด + ที่อยู่จัดส่ง
+ */
+
+.checkout-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.checkout-page > h2 {
+  font-size: 1.75rem;
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+}
+
+.checkout-container {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 2rem;
+  align-items: start;
+}
+
+.checkout-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.checkout-section {
+  background: var(--dark-card);
+  border: 1px solid var(--dark-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.checkout-section h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ============================================
+   Shipping Address
+   ============================================ */
+.saved-address-display {
+  margin-bottom: 1rem;
+}
+
+.address-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: rgba(57, 255, 20, 0.05);
+  border: 1px solid rgba(57, 255, 20, 0.2);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.address-info {
+  flex: 1;
+}
+
+.address-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.address-detail {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 0.25rem;
+}
+
+.address-phone {
+  font-size: 0.875rem;
+  color: var(--neon-cyan);
+}
+
+.btn-change-address {
+  background: none;
+  border: 1px solid var(--dark-border);
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  color: var(--neon-cyan);
+  cursor: pointer;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.btn-change-address:hover {
+  background: rgba(0, 240, 255, 0.1);
+  border-color: var(--neon-cyan);
+}
+
+.shipping-form .form-group {
+  margin-bottom: 1rem;
+}
+
+.shipping-form .form-group label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+}
+
+.shipping-form .form-group input,
+.shipping-form .form-group textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  background: rgba(10, 10, 15, 0.6);
+  border: 1px solid var(--dark-border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+.shipping-form .form-group input:focus,
+.shipping-form .form-group textarea:focus {
+  outline: none;
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.15);
+}
+
+.shipping-form .form-group input.input-error,
+.shipping-form .form-group textarea.input-error {
+  border-color: #ff4444;
+}
+
+.form-error {
+  display: block;
+  font-size: 0.75rem;
+  color: #ff4444;
+  margin-top: 0.25rem;
+  min-height: 1rem;
+}
+
+/* ============================================
+   Discount Code
+   ============================================ */
+.discount-input-group {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.discount-input-group input {
+  flex: 1;
+  padding: 0.7rem 0.9rem;
+  background: rgba(10, 10, 15, 0.6);
+  border: 1px solid var(--dark-border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+.discount-input-group input:focus {
+  outline: none;
+  border-color: var(--neon-green);
+  box-shadow: 0 0 0 3px rgba(57, 255, 20, 0.15);
+}
+
+.discount-input-group input.input-error {
+  border-color: #ff4444;
+}
+
+.discount-message {
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.discount-message.success {
+  background: rgba(57, 255, 20, 0.1);
+  border: 1px solid rgba(57, 255, 20, 0.3);
+  color: var(--neon-green);
+}
+
+.discount-message.error {
+  background: rgba(255, 68, 68, 0.1);
+  border: 1px solid rgba(255, 68, 68, 0.3);
+  color: #ff4444;
+}
+
+.applied-discount {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(57, 255, 20, 0.1);
+  border: 1px solid rgba(57, 255, 20, 0.3);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.discount-badge {
+  font-size: 0.875rem;
+  color: var(--neon-green);
+  font-weight: 600;
+}
+
+.btn-remove-discount {
+  background: none;
+  border: none;
+  color: #ff4444;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.btn-remove-discount:hover {
+  transform: scale(1.2);
+}
+
+.discount-hints {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--dark-border);
+}
+
+.discount-hints > p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.hint-codes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hint-code {
+  background: rgba(0, 240, 255, 0.05);
+  border: 1px solid var(--dark-border);
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  color: var(--neon-cyan);
+  font-size: 0.7rem;
+  font-family: monospace;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hint-code:hover {
+  background: rgba(0, 240, 255, 0.15);
+  border-color: var(--neon-cyan);
+}
+
+/* ============================================
+   Order Summary
+   ============================================ */
+.order-summary {
+  position: sticky;
+  top: 2rem;
+}
+
+#cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--dark-border);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.cart-item {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.cart-item-image {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cart-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cart-item-qty {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.cart-item-price {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--neon-green);
+  white-space: nowrap;
+}
+
+.cart-item-original-price {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+/* Order Totals */
+.order-totals {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.total-row.discount-row {
+  color: var(--neon-green);
+}
+
+.text-discount {
+  color: var(--neon-green);
+}
+
+.text-total {
+  color: var(--neon-green);
+  font-size: 1.25rem;
+}
+
+.grand-total {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--dark-border);
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.btn-checkout-submit {
+  width: 100%;
+  justify-content: center;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* ============================================
+   Utility
+   ============================================ */
+.hidden {
+  display: none !important;
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 1024px) {
+  .checkout-container {
+    grid-template-columns: 1fr;
+  }
+
+  .order-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .checkout-page {
+    padding: 1.5rem 1rem;
+  }
+
+  .checkout-section {
+    padding: 1.25rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .discount-input-group {
+    flex-direction: column;
+  }
+
+  .discount-input-group .btn-auth {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hint-codes {
+    gap: 0.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .checkout-page > h2 {
+    font-size: 1.5rem;
+  }
+
+  .address-card {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .btn-change-address {
+    align-self: flex-end;
+  }
+}

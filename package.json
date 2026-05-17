@@ -1,0 +1,25 @@
+{
+  "name": "webshopping-ecommerce",
+  "version": "1.0.0",
+  "description": "E-commerce website project",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx live-server --port=3000",
+    "build": "echo \"No build step required for this static site\"",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "keywords": [
+    "ecommerce",
+    "web",
+    "shopping",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "author": "Web Developer",
+  "license": "MIT",
+  "dependencies": {
+    "live-server": "^1.2.2",
+    "urix": "^0.1.0"
+  }
+}

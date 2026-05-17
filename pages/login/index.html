@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ - Panupong shopping</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main>
+        <section class="auth-page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2 id="login-title">เข้าสู่ระบบ</h2>
+                        <p id="login-subtitle">ยินดีต้อนรับกลับมา</p>
+                    </div>
+
+                    <div id="lock-warning" class="lock-warning" style="display: none;">
+                        <span class="lock-icon">&#9888;</span>
+                        <p id="lock-message"></p>
+                    </div>
+
+                    <form id="login-form" novalidate>
+                        <div class="form-group">
+                            <label for="email">อีเมล</label>
+                            <input type="email" id="email" name="email" required placeholder="example@email.com" autocomplete="email">
+                            <span class="form-error" id="email-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">รหัสผ่าน</label>
+                            <input type="password" id="password" name="password" required placeholder="กรอกรหัสผ่าน" autocomplete="current-password">
+                            <span class="form-error" id="password-error"></span>
+                        </div>
+
+                        <div class="form-group form-checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="remember-me" name="remember-me">
+                                <span class="checkbox-text" id="remember-text">จดจำการเข้าสู่ระบบ</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-auth btn-primary" id="login-submit">เข้าสู่ระบบ</button>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p id="login-no-account">ยังไม่มีบัญชี? <a href="../register/index.html" id="login-register-link">สมัครสมาชิก</a></p>
+                    </div>
+
+                    <div class="security-info">
+                        <p id="security-hint">&#128274; ระบบป้องกัน: บัญชีจะถูกล็อกชั่วคราวหากใส่รหัสผ่านผิด 5 ครั้ง</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p id="footer-text">&copy; 2026 Panupong shopping สงวนลิขสิทธิ์</p>
+    </footer>
+
+    <script type="module" src="login.js"></script>
+</body>
+</html>

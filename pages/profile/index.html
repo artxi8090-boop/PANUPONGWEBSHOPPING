@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปรไฟล์ - Panupong shopping</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main>
+        <section class="profile-page">
+            <h2 id="profile-title">โปรไฟล์ผู้ใช้</h2>
+
+            <div id="profile-logged-out" class="profile-logged-out">
+                <div class="auth-prompt">
+                    <h3 id="prompt-title">กรุณาเข้าสู่ระบบ</h3>
+                    <p id="prompt-text">คุณต้องเข้าสู่ระบบก่อนเพื่อดูโปรไฟล์ของคุณ</p>
+                    <a href="../login/index.html" class="btn-auth btn-primary" id="prompt-login-btn">เข้าสู่ระบบ</a>
+                </div>
+            </div>
+
+            <div id="profile-logged-in" class="profile-logged-in" style="display: none;">
+                <div class="profile-container">
+                    <div class="profile-info">
+                        <h3 id="info-heading">ข้อมูลโปรไฟล์</h3>
+                        <div class="profile-details">
+                            <p><strong id="name-label">ชื่อผู้ใช้:</strong> <span id="profile-username">-</span></p>
+                            <p><strong id="email-label">อีเมล:</strong> <span id="profile-email-display">-</span></p>
+                            <p><strong id="member-label">สมาชิกตั้งแต่:</strong> <span id="profile-member-since">-</span></p>
+                            <p><strong id="login-count-label">เข้าสู่ระบบแล้ว:</strong> <span id="profile-login-count">-</span></p>
+                        </div>
+
+                        <h3 id="history-heading">ประวัติการสั่งซื้อ</h3>
+                        <div class="order-history">
+                            <p id="no-orders">ยังไม่มีคำสั่งซื้อ</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-form">
+                        <h3 id="settings-heading">ตั้งค่าบัญชี</h3>
+                        <form id="profile-form" novalidate>
+                            <div class="form-group">
+                                <label for="username">ชื่อผู้ใช้</label>
+                                <input type="text" id="username" name="username" placeholder="กรอกชื่อผู้ใช้" autocomplete="username">
+                                <span class="form-error" id="username-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">อีเมล</label>
+                                <input type="email" id="email" name="email" placeholder="กรอกอีเมล" autocomplete="email">
+                                <span class="form-error" id="email-error"></span>
+                            </div>
+                            <button type="submit" class="btn-auth btn-secondary" id="profile-update-btn">อัปเดตโปรไฟล์</button>
+                        </form>
+
+                        <form id="password-form" novalidate>
+                            <h4 id="change-password-heading">เปลี่ยนรหัสผ่าน</h4>
+                            <div class="form-group">
+                                <label for="current-password">รหัสผ่านเดิม</label>
+                                <input type="password" id="current-password" name="current-password" placeholder="กรอกรหัสผ่านเดิม" autocomplete="current-password">
+                                <span class="form-error" id="current-password-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-password">รหัสผ่านใหม่</label>
+                                <input type="password" id="new-password" name="new-password" placeholder="อย่างน้อย 8 ตัวอักษร" autocomplete="new-password" minlength="8">
+                                <span class="form-error" id="new-password-error"></span>
+                            </div>
+                            <button type="submit" class="btn-auth btn-secondary" id="password-change-btn">เปลี่ยนรหัสผ่าน</button>
+                        </form>
+
+                        <button type="button" class="btn-auth btn-logout" id="logout-btn">ออกจากระบบ</button>
+                    </div>
+                </div>
+
+                <div class="security-dashboard">
+                    <h3 id="security-heading">&#128274; ความปลอดภัยของบัญชี</h3>
+                    <div class="security-stats">
+                        <div class="stat-card">
+                            <span class="stat-value" id="stat-login-count">0</span>
+                            <span class="stat-label" id="stat-login-label">ครั้งเข้าสู่ระบบ</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="stat-member-days">0</span>
+                            <span class="stat-label" id="stat-member-label">วันสมาชิก</span>
+                        </div>
+                    </div>
+                    <div class="login-history">
+                        <h4 id="login-history-heading">ประวัติการเข้าสู่ระบบล่าสุด</h4>
+                        <div id="login-history-list">
+                            <p class="no-history">ไม่มีประวัติ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p id="footer-text">&copy; 2026 Panupong shopping สงวนลิขสิทธิ์</p>
+    </footer>
+
+    <script type="module" src="profile.js"></script>
+</body>
+</html>

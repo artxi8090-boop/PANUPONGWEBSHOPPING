@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ชำระเงิน - Panupong shopping</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main>
+        <section class="checkout-page">
+            <h2 id="checkout-title">ชำระเงิน</h2>
+            <div class="checkout-container">
+                <div class="checkout-left">
+                    <!-- Shipping Address -->
+                    <div class="checkout-section shipping-address-section">
+                        <h3 id="shipping-title">&#128205; ที่อยู่จัดส่ง</h3>
+                        <div id="saved-address-display" class="saved-address-display hidden">
+                            <div class="address-card">
+                                <div class="address-info">
+                                    <p class="address-name" id="addr-name"></p>
+                                    <p class="address-detail" id="addr-detail"></p>
+                                    <p class="address-phone" id="addr-phone"></p>
+                                </div>
+                                <button type="button" id="change-address-btn" class="btn-change-address">เปลี่ยน</button>
+                            </div>
+                        </div>
+                        <form id="shipping-form" class="shipping-form">
+                            <div class="form-group">
+                                <label for="ship-name">ชื่อ-นามสกุล</label>
+                                <input type="text" id="ship-name" required placeholder="สมชาย ใจดี">
+                            </div>
+                            <div class="form-group">
+                                <label for="ship-phone">เบอร์โทรศัพท์</label>
+                                <input type="tel" id="ship-phone" required placeholder="08xxxxxxxx">
+                            </div>
+                            <div class="form-group">
+                                <label for="ship-address">ที่อยู่</label>
+                                <textarea id="ship-address" rows="2" required placeholder="เลขที่ บ้าน/อาคาร ซอย ถนน"></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="ship-subdistrict">ตำบล/แขวง</label>
+                                    <input type="text" id="ship-subdistrict" required placeholder="ตำบล">
+                                </div>
+                                <div class="form-group">
+                                    <label for="ship-district">อำเภอ/เขต</label>
+                                    <input type="text" id="ship-district" required placeholder="อำเภอ">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="ship-province">จังหวัด</label>
+                                    <input type="text" id="ship-province" required placeholder="จังหวัด">
+                                </div>
+                                <div class="form-group">
+                                    <label for="ship-zip">รหัสไปรษณีย์</label>
+                                    <input type="text" id="ship-zip" required placeholder="10110" maxlength="5" pattern="[0-9]{5}">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="ship-note">หมายเหตุ (ไม่บังคับ)</label>
+                                <input type="text" id="ship-note" placeholder="เช่น เลิกงาน 18:00 น.">
+                            </div>
+                            <button type="button" id="save-address-btn" class="btn-auth btn-outline btn-sm">บันทึกที่อยู่นี้</button>
+                        </form>
+                    </div>
+
+                    <!-- Discount Code -->
+                    <div class="checkout-section discount-section">
+                        <h3 id="discount-title">&#127915; โค้ดส่วนลด</h3>
+                        <div class="discount-input-group">
+                            <input type="text" id="discount-code-input" placeholder="กรอกโค้ดส่วนลด เช่น WELCOME10">
+                            <button type="button" id="apply-discount-btn" class="btn-auth btn-accent btn-sm">ใช้โค้ด</button>
+                        </div>
+                        <div id="discount-message" class="discount-message hidden"></div>
+                        <div id="applied-discount" class="applied-discount hidden">
+                            <span class="discount-badge" id="applied-discount-badge"></span>
+                            <button type="button" id="remove-discount-btn" class="btn-remove-discount">&times;</button>
+                        </div>
+                        <div class="discount-hints">
+                            <p>โค้ดทดลอง:</p>
+                            <div class="hint-codes">
+                                <button type="button" class="hint-code" data-code="WELCOME10">WELCOME10</button>
+                                <button type="button" class="hint-code" data-code="SAVE20">SAVE20</button>
+                                <button type="button" class="hint-code" data-code="FLASH50">FLASH50</button>
+                                <button type="button" class="hint-code" data-code="FREESHIP">FREESHIP</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkout-right">
+                    <!-- Order Summary -->
+                    <div class="checkout-section order-summary">
+                        <h3 id="summary-title">&#128230; สรุปคำสั่งซื้อ</h3>
+                        <div id="cart-items"></div>
+
+                        <div class="order-totals">
+                            <div class="total-row">
+                                <span id="subtotal-label">ราคาสินค้า</span>
+                                <span id="subtotal-value">฿0.00</span>
+                            </div>
+                            <div class="total-row discount-row hidden" id="discount-total-row">
+                                <span id="discount-total-label">ส่วนลด</span>
+                                <span id="discount-total-value" class="text-discount">-฿0</span>
+                            </div>
+                            <div class="total-row shipping-row" id="shipping-total-row">
+                                <span id="shipping-label">ค่าจัดส่ง</span>
+                                <span id="shipping-value">฿50</span>
+                            </div>
+                            <div class="total-row grand-total">
+                                <strong id="total-label">รวมทั้งหมด</strong>
+                                <strong id="total-value" class="text-total">฿0.00</strong>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-auth btn-accent btn-checkout-submit" id="checkout-submit">ยืนยันการสั่งซื้อ</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p id="footer-text">&copy; 2026 Panupong shopping สงวนลิขสิทธิ์</p>
+    </footer>
+
+    <script type="module" src="checkout.js"></script>
+</body>
+</html>
